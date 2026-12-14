@@ -12,7 +12,31 @@ mode that blurs or pixelates every face it finds.
 - **Same answers as the original checkpoint**: the ONNX pipeline returned identical boxes on all 203 test images.
 - **Runs anywhere Python runs**: the runtime needs `onnxruntime`, `opencv` and `numpy`. PyTorch is optional.
 
-## Quick start
+## Browser demo (no server)
+
+`web/` is a static version of the demo: the same ONNX model runs inside the
+browser with [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/)
+(WebGPU when available, WebAssembly otherwise), so photos and webcam frames
+never leave the device. The pre/post-processing in `web/facedet.js` mirrors
+`facedet/ops.py` and returns the same boxes as the Python pipeline.
+
+```bash
+make web          # builds public/ and serves it on http://127.0.0.1:8080
+```
+
+### Deploy on Vercel
+
+The repo root has a `vercel.json`, so the import needs no settings:
+
+1. On vercel.com, choose **Add New > Project** and import `yolov8-face-detection` from GitHub.
+2. Leave **Root Directory** as `./`. The framework preset, build command and
+   output directory come from `vercel.json` (it copies `web/` and the ONNX
+   model into `public/`, nothing is installed).
+3. Click **Deploy**. Every push to `main` redeploys.
+
+The webcam needs HTTPS, which the Vercel URL provides.
+
+## Quick start (Python)
 
 ```bash
 git clone https://github.com/HAYTHAMEL-HARRAQ/yolov8-face-detection && cd yolov8-face-detection
@@ -182,14 +206,16 @@ non-square frames skip the padding. To re-export after retraining:
 
 ```
 facedet/          package: detector, ops, visualize, api, cli, static/index.html
+web/              static browser demo (ONNX Runtime Web), deployed by vercel.json
 models/           face_yolov8n.pt (Ultralytics checkpoint), face_yolov8n.onnx (exported)
 scripts/          benchmark, parity, LFW check, WIDER FACE eval, training report, samples
-tests/            49 tests: ops, detector, API, CLI, eval parsing, ONNX/PyTorch parity
+tests/            49 Python tests: ops, detector, API, CLI, eval parsing, ONNX/PyTorch parity
+                  (+ 4 JavaScript tests in web/facedet.test.mjs)
 docs/             training curves, sample outputs, results/*.json
 ```
 
 ```bash
-make test        # pytest (the parity test runs only when ultralytics is installed)
+make test        # pytest and the JS tests (the parity test needs ultralytics)
 make bench       # latency table
 make samples     # re-render docs/samples
 ```
