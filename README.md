@@ -1,7 +1,5 @@
 # Face detection with YOLOv8n
 
-[![tests](https://github.com/HAYTHAMEL-HARRAQ/yolov8-face-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/HAYTHAMEL-HARRAQ/yolov8-face-detection/actions/workflows/ci.yml)
-
 A small, fast face detector: YOLOv8n fine-tuned on a face dataset, then
 served without PyTorch through ONNX Runtime and a pre/post-processing
 pipeline written in NumPy. It comes with a REST API, a browser demo
