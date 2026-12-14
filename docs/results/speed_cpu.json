@@ -1,0 +1,41 @@
+{
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "logical_cores": 4,
+  "runs": 100,
+  "backends": {
+    "onnx": {
+      "640x480": {
+        "median_ms": 22.1,
+        "p95_ms": 27.7,
+        "fps": 43.7
+      },
+      "1280x720": {
+        "median_ms": 20.3,
+        "p95_ms": 24.3,
+        "fps": 48.6
+      },
+      "1920x1080": {
+        "median_ms": 20.5,
+        "p95_ms": 23.6,
+        "fps": 47.7
+      }
+    },
+    "torch": {
+      "640x480": {
+        "median_ms": 29.7,
+        "p95_ms": 35.5,
+        "fps": 33.2
+      },
+      "1280x720": {
+        "median_ms": 23.8,
+        "p95_ms": 27.9,
+        "fps": 41.2
+      },
+      "1920x1080": {
+        "median_ms": 26.9,
+        "p95_ms": 41.5,
+        "fps": 34.3
+      }
+    }
+  }
+}

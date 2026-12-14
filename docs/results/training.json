@@ -1,0 +1,16 @@
+{
+  "source": "metrics logged by Ultralytics during training and stored in the checkpoint; best_epoch_val is the checkpoint the weights come from, scored on the dataset's own validation split",
+  "base_model": "yolov8n.pt",
+  "dataset": "Roboflow 'Face-Detection' v7 (as named in the training config)",
+  "epochs": 50,
+  "imgsz": 640,
+  "batch": 16,
+  "ultralytics_version": "8.4.14",
+  "trained_on": "2026-02-13",
+  "best_epoch_val": {
+    "precision": 0.957,
+    "recall": 0.865,
+    "mAP50": 0.939,
+    "mAP50_95": 0.698
+  }
+}

@@ -1,0 +1,3 @@
+# Optional: the PyTorch backend, ONNX export, WIDER FACE evaluation, training report.
+-r requirements.txt
+ultralytics>=8.3

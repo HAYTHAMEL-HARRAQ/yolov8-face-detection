@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Ultralytics scratch output
+runs/
+*.cache
+
+# local data and outputs
+data/
+out/
+outputs/
+*.mp4
+
+.env
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,14 @@
+{
+  "dataset": "scikit-image lfw_subset: 100 face crops + 100 non-face crops, 25x25 grey",
+  "protocol": "crop upscaled to 150px, centred on a 300px grey canvas; image score = max confidence",
+  "yolov8n_face": {
+    "roc_auc": 0.978,
+    "detection_rate@0.35": 0.66,
+    "false_alarm_rate@0.35": 0.01,
+    "detection_rate_at_cascade_false_alarm_rate": 0.79
+  },
+  "lbp_cascade_baseline": {
+    "detection_rate": 0.96,
+    "false_alarm_rate": 0.02
+  }
+}
